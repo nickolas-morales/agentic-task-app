@@ -1,0 +1,13 @@
+com/ey/taskapi/dto/TaskResponseDTO.class
+com/ey/taskapi/exception/TaskNotFoundException.class
+com/ey/taskapi/entity/Task$TaskBuilder.class
+com/ey/taskapi/dto/TaskRequestDTO.class
+com/ey/taskapi/TaskApiApplication.class
+com/ey/taskapi/dto/TaskResponseDTO$TaskResponseDTOBuilder.class
+com/ey/taskapi/controller/TaskController.class
+com/ey/taskapi/repository/TaskRepository.class
+com/ey/taskapi/dto/TaskRequestDTO$TaskRequestDTOBuilder.class
+com/ey/taskapi/config/DataLoader.class
+com/ey/taskapi/entity/Task.class
+com/ey/taskapi/exception/GlobalExceptionHandler.class
+com/ey/taskapi/service/TaskService.class

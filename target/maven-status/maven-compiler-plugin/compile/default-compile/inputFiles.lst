@@ -1,0 +1,10 @@
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/service/TaskService.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/entity/Task.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/repository/TaskRepository.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/TaskApiApplication.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/dto/TaskRequestDTO.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/exception/TaskNotFoundException.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/dto/TaskResponseDTO.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/config/DataLoader.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/controller/TaskController.java
+/Users/nickolamora/workspace/dev-network/agentic-task-app/src/main/java/com/ey/taskapi/exception/GlobalExceptionHandler.java
