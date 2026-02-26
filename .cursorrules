@@ -1,0 +1,67 @@
+# Task API — Cursor Rules
+# ========================================================================
+# This file tells the AI how to write code for THIS project.
+# It reads this before every interaction.
+# ========================================================================
+
+# --- Project Context ---
+This is a Spring Boot 3.2 REST API for task management.
+Stack: Java 17, Spring Boot, Spring Data JPA, H2 (dev), PostgreSQL (prod), Lombok.
+Architecture: Layered — Controller → Service → Repository.
+
+# --- Coding Standards ---
+
+## Architecture Rules
+- Controllers handle HTTP only — zero business logic
+- Services contain ALL business logic
+- Repositories handle data access only
+- ALWAYS use DTOs for API input/output — NEVER expose JPA entities in responses
+- Map between entities and DTOs in the service layer
+
+## Dependency Injection
+- ALWAYS use constructor injection via Lombok @RequiredArgsConstructor
+- NEVER use @Autowired on fields — this is a hard rule
+- NEVER use setter injection
+
+## Error Handling
+- Use @RestControllerAdvice for global exception handling (see GlobalExceptionHandler.java)
+- Throw custom exceptions from service layer (e.g., TaskNotFoundException)
+- Return structured error responses with timestamp, status, error, and message
+- Log at WARN for client errors (4xx), ERROR for server errors (5xx)
+
+## Naming Conventions
+- Classes: PascalCase (TaskService, TaskResponseDTO)
+- Methods: camelCase (createTask, getTaskById)
+- Constants: UPPER_SNAKE_CASE
+- REST endpoints: /api/v1/{resource} — plural nouns, kebab-case
+- DTOs: {Entity}{Request|Response}DTO
+- Tests: should_{expected}_when_{condition}
+
+## Logging
+- Use @Slf4j (Lombok) on all service classes
+- Log method entry for create/update/delete operations
+- Include entity ID in log messages where available
+- NEVER log full request/response bodies in production
+
+## Testing Standards
+- JUnit 5 + Mockito for unit tests
+- @WebMvcTest for controller tests
+- Test names: should_{expected}_when_{condition}
+- Each test method tests ONE behavior
+- Use @DisplayName for readable test output
+- Mock all dependencies — tests must run without a database
+
+## When Adding New Features
+1. Create/update the DTO first
+2. Add repository method if needed
+3. Implement business logic in the service
+4. Add the controller endpoint last
+5. Write tests for the service layer
+6. Update API documentation
+
+## AI Directives
+- Before fixing any bug, check errors.md for similar past issues
+- After fixing a bug, add an entry to errors.md
+- When generating code, always include error handling
+- Prefer modifying existing patterns over introducing new ones — look at existing code first
+- Keep changes minimal and focused — don't refactor unrelated code
